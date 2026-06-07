@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- elementos que no se muestran en la pagina-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="inicio_sesion_style.css">
+</head>
+
+<!-- creando el cuerpo de la pagina-->
+<body>
+
+    <!-------------cabecera------------>
+    <header>
+        <img src="../imagenes/cajaIcono.png" alt="cajaLogo" class="cajaLogo">
+        <div class="InventarioFacil">
+            <h1>Inventario Facil</h1>
+        </div>
+    </header>
+
+    <!-- -------------cuerpo ------------>
+
+    <!--FORMULARIO-->
+    <div class="formularioCompleto">
+
+        <!-- eticketa para el formulario de inicio de sesion -->
+        <form id="formularioLogin">
+            <fieldset>
+                <!--ponemos como titulo del formulario una imagen -->
+                <legend>
+                    <img src="../imagenes/fantasmaLogologin.png" alt="fantasmaLogoLogin" class="fantasmaLogoLogin">
+                </legend>
+
+                <!--ponemos como contenido del formulario los campos de entrada -->
+                <div class="contenidoLogin">
+                    <label for="usuario" id="usuario">Usuario</label>
+                    <input type="text" id="usuarioE" >
+                    <label for="contraseña" id="contraseña">Contraseña</label>
+                    <input type="password" id="contraseñaE" >
+                </div>
+
+                <!--creamos los botones dentro del formulario contenido por un div-->
+                <div class="accionesLogin">
+                    
+                    <Button type="button" id="iniciarSesion" >Iniciar Sesion</Button>
+                    <Button type="button" id="registrar">Registrarte</Button>
+
+                </div>
+
+            </fieldset>
+        </form>
+    </div>
+
+    <!-- -------------pie de pagina ------------>
+
+    <footer class="footer_contenedor">
+
+        <div class="footer_principal">
+            <!--creando los enlaces de las redes sociales-->
+            <div> <h3>Redes Sociales</h3> </div>
+            <div class="footer_redSocial">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">Portafolio</a>
+            </div>
+            <p>&copy; Todos los derechos reservados</p>
+        </div>  
+
+    </footer>
+
+
+
+
+
+    <!--enlazamos el archivo de script -->
+    <script src="script.js"></script>
+</body>
+</html>

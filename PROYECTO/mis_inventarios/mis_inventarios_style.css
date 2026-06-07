@@ -1,0 +1,142 @@
+/* ----------------estilo general------------ */
+*{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0; /*eliminando el margen por defecto de los elementos*/
+    box-sizing: border-box;
+}
+
+/*---------------estilo para el cuerpo----------*/
+
+body{
+    background-image:url(../imagenes/fondo.png);
+    /* usamos flex-column para que el footer pueda quedarse al fondo
+       cuando el contenido sea corto */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /*los elementos se estiran para ocupar el ancho disponible */
+    background-size: cover; /*ajustamos la imagen para que cubra toda la pantalla*/
+    background-repeat: no-repeat; /*evitamos que la imagen se repita*/
+    min-height: 100vh; /*hacemos que el cuerpo tenga al menos la altura de la pantalla*/
+}
+
+/*---------------modificando elementos de la cabecera------------*/
+/*estilo para la cabecera*/
+header{
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  background-color: rgb(162, 167, 157);
+  width: 100%;    
+  box-sizing: border-box; 
+}
+
+/*midificnado estilo para las opciones de la cabecera*/
+.opciones{
+    padding: 1em;
+    display: flex;
+    gap: 2em;
+    margin-left: auto; /* empuja las opciones hacia la derecha */
+}
+
+/*redimensionar el logo de la caja*/
+.cajaLogo{
+    width: 6rem; /* ancho relativo para responsividad */
+    max-width: 100px; /* límite de tamaño */ 
+    height: auto; /* altura automática para mantener la proporción */
+    background-color: rgb(162, 167, 157);
+}
+
+
+/*----------------modificando el cuerpo del formulario-------------------*/
+
+/*modificacion del titulo*/
+.titulo{
+    text-align: center;
+    margin-top: 2em;
+    font-size: 1.5em;
+}
+
+/*modificacion para el contenedor de los inventarios*/
+.inventarios{
+    display: grid; /* usamos grid para organizar los inventarios en filas y columnas */
+    grid-template-columns: repeat(3 , 1fr); 
+    gap: 2em; /* espacio entre los inventarios */
+    justify-content: center; /* centra los inventarios horizontalmente */
+    padding: 2em;
+}
+
+.info{
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+.info h3{
+    display: flex;
+    justify-content: center;
+
+}
+/*modificacion para las tarjetas de los inventarios*/
+.card1 , .card2 , .card3{
+    background-color: rgb(162, 167, 157);
+    padding: 1em;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2em;
+    width: 90%;
+    cursor: pointer;
+    transition: transform 0.2s; /* transición suave para el efecto hover */
+}
+
+/*efecto hover para las tarjetas*/
+.card1:hover , .card2:hover , .card3:hover{
+    transform: scale(1.05);
+    /*sgregamos una sombra*/
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ------- Animaciones de Entrada (Keyframes)--- --- */
+/*creamos una animación para que los elementos aparezcan desde la izquierda*/
+@keyframes aparecerDesdeIzquierda { /*colocamos un nombre para la animación*/
+    from { opacity: 0; transform: translateX(-50px); } /* hacemos que los elementos estén invisibles y desplazados hacia la izquierda */
+    to { opacity: 1; transform: translateX(0); } /* hacemos que los elementos sean visibles y vuelvan a su posición original */
+}
+
+@keyframes aparecerDesdeAbajo {
+    from { opacity: 0; transform: translateY(30px); } /* hacemos que los elementos estén invisibles y desplazados hacia abajo */
+    to { opacity: 1; transform: translateY(0); } /* hacemos que los elementos sean visibles y vuelvan a su posición original */
+}
+
+/*aplicamos la animación a las tarjetas de los inventarios*/
+.card1 , .card2 , .card3{
+    animation: aparecerDesdeAbajo 0.8s ease-out; /* aplicamos la animación con una duración de 0.5 segundos y una función de tiempo de ease-out para un efecto suave */
+}
+/*efecto para el titulo */
+.titulo{
+    animation: aparecerDesdeIzquierda 1s ease-out; /* aplicamos la animación con una duración de 1 segundo y una función de tiempo de ease-out para un efecto suave */
+}
+/*agrandando el icono*/
+.card1 i , .card2 i , .card3 i{
+    font-size: 6em;
+}
+
+/*dandole estilo a los botones de los cards*/
+button{
+    background-color: #2f2f2f;
+    color: white;
+    padding: 1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    transition: transform 0.2s; /* transición suave para el efecto hover */
+    width: 50%;
+}
+
+button:hover{
+    background-color: #3e5c93;
+    transform: translateY(-6px); /*efecto de elevacion al pasar el mouse*/
+
+}

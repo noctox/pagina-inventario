@@ -1,0 +1,354 @@
+/* ----------------estilo general------------ */
+*{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0; /*eliminando el margen por defecto de los elementos*/
+    box-sizing: border-box;
+}
+
+/*---------------estilo para el cuerpo----------*/
+
+body{
+    background-image:url(../imagenes/fondo.png);
+    /* usamos flex-column para que el footer pueda quedarse al fondo
+       cuando el contenido sea corto */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /*los elementos se estiran para ocupar el ancho disponible */
+    background-size: cover; /*ajustamos la imagen para que cubra toda la pantalla*/
+    background-repeat: no-repeat; /*evitamos que la imagen se repita*/
+    min-height: 100vh; /*hacemos que el cuerpo tenga al menos la altura de la pantalla*/
+}
+
+/*---------------modificando elementos de la cabecera------------*/
+/*estilo para la cabecera*/
+header{
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  background-color: rgb(162, 167, 157);
+  width: 100%;    
+  box-sizing: border-box; 
+}
+
+/*midificnado estilo para las opciones de la cabecera*/
+.opciones{
+    padding: 1em;
+    display: flex;
+    gap: 2em;
+    margin-left: auto; /* empuja las opciones hacia la derecha */
+}
+
+/*redimensionar el logo de la caja*/
+.cajaLogo{
+    width: 6rem; /* ancho relativo para responsividad */
+    max-width: 100px; /* límite de tamaño */ 
+    height: auto; /* altura automática para mantener la proporción */
+    background-color: rgb(162, 167, 157);
+}
+
+/*----------------------modificando el cuepo de la pagina---------------------*/
+
+
+/*modificando el titulo de las opciones*/
+.tituloOpciones{
+    margin-top: 4em; /*ponemos un espacio desde la parte de arriba*/
+    text-align: center; /*centramos el texto*/
+    font-size: 1.5em; /*tamaño de la fuente*/
+}
+
+/*modificando las opciones de inventarios*/
+.opcionesInventarios{
+    display: flex;
+    flex-direction: row; /*los elementos estarán en fila*/
+    justify-content: center;
+    margin: 5rem auto 0; /*ponemos un espacio desde la parte de arriba y centramos el contenedor*/
+    gap: 20rem;
+    width: 90%;
+    max-width: 1200px; /*limite para pantallas grandes*/
+}
+
+
+/*modificando la imagen del fanstama crear inventario*/
+#fantasmaCrearInventario{
+    width: 80%;
+}
+
+/*modificando la imagen del fanstama guardar inventario*/
+#fantasmaGurdarInventario{
+    width: 80%;
+}
+
+/*modificacion para el texto de crear inventario*/
+.crearInventario{
+    background-color: rgb(95, 95, 95);
+    border: none;
+    border-radius: 10px;
+    padding: 5PX;
+    text-align: center;
+    box-shadow: 0 4px 12px rgb(97, 106, 93);
+    font-weight: bold;
+}
+/*modificacion para el texto de mis inventarios*/
+.misInventarios{
+    background-color: rgb(95, 95, 95);
+    border: none;
+    border-radius: 10px;
+    padding: 5PX;
+    text-align: center;
+    box-shadow: 0 4px 12px rgb(97, 106, 93);;
+    font-weight: bold;
+}
+
+
+/*modificando los contenedores de las opciones  */
+.crear , .mis{
+    display: flex;
+    flex-direction: column; /*los elementos estarán en columna*/
+    align-items: center; /*centramos los elementos*/
+    gap: 1rem; /*espacio entre los elementos*/
+    background-color: rgb(162, 167, 157);
+    border-radius: 30px;
+    cursor: pointer; /*cambia el cursor al pasar por encima*/
+    transition: 0.3s ease; /*agregamos una transición suave*/
+}
+/*redimensionando los contenedores de las opciones*/
+.crear{
+    padding: 1.25rem 2rem;
+}
+.mis{
+    padding: 1.25rem 0.1rem;
+}
+
+/*------aplicacion del hover --------*/
+/*agregamos un efecto de hover para las opciones*/
+.crear:hover , .mis:hover{
+    transform: translateY(-20px); /*elevamos el contenedor al pasar el mouse por encima*/
+
+    /*agregamos una sombra cuando se eleve al pasar el mouse */
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1); 
+}
+/*color blanco para el texto de las opciones*/
+#colorPorDefecto{
+    color: rgb(255, 255, 255); /*cambiamos el color del texto al pasar el mouse por encima*/
+}
+.inventario_click:hover {
+    color: rgb(232, 0, 0); /*cambiamos el color del texto al pasar el mouse por encima*/
+}
+.inventario_click:hover #colorPorDefecto{
+    color: rgb(255, 0, 0); /*cambiamos el color del texto al pasar el mouse por encima*/
+}
+
+
+/* ------- Animaciones de Entrada (Keyframes)--- --- */
+/*creamos una animación para que los elementos aparezcan desde la izquierda*/
+@keyframes aparecerDesdeIzquierda { /*colocamos un nombre para la animación*/
+    from { opacity: 0; transform: translateX(-50px); } /* hacemos que los elementos estén invisibles y desplazados hacia la izquierda */
+    to { opacity: 1; transform: translateX(0); } /* hacemos que los elementos sean visibles y vuelvan a su posición original */
+}
+
+@keyframes aparecerDesdeAbajo {
+    from { opacity: 0; transform: translateY(30px); } /* hacemos que los elementos estén invisibles y desplazados hacia abajo */
+    to { opacity: 1; transform: translateY(0); } /* hacemos que los elementos sean visibles y vuelvan a su posición original */
+}
+
+/*aplicamos la animacion al titulo*/
+.tituloOpciones{
+    animation: aparecerDesdeIzquierda 1s ease-out;
+}
+/*aplicamos la animacion a crear inventario (crear)y mis inventarios(mis)*/
+.crear , .mis{
+    animation: aparecerDesdeAbajo 1.2s ease-out;
+
+}
+
+/*modificando las descripiciones de las opcoines*/
+.descripcion{
+    display: flex;
+    justify-content: center; /*centramos los elementos*/
+    gap: 24.5rem; /*espacio entre los elementos*/
+    margin: 2rem; /*espacio entre la imagen y el texto*/
+    font-weight: bold; /*hacemos el texto en negrita*/
+    flex-wrap: wrap; /*permitimos que los elementos se envuelvan en la siguiente línea*/
+    font-size: 1.25rem; /*tamaño de la fuente*/
+}
+/*animacion a las descripciones*/
+.descripcion{
+    animation: aparecerDesdeIzquierda 1.2s ease-out;
+}
+
+
+/*modificando el titulo del video*/
+.tituloVideo{
+    text-align: center;
+    font-size: 2em;
+    margin: 2rem auto;
+}
+
+/*modificando el video container*/
+.video-container{
+    margin: 2rem auto;
+    text-align: center;
+}
+.video-container video{
+    width: 80%; /* ancho relativo para responsividad */
+    max-width: 600px;/* límite de tamaño */
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /*agregamos una sombra*/
+}
+.tituloVideo{
+    animation: aparecerDesdeIzquierda 1s ease-out;
+}
+
+/*--------------modificando el pie de pagina--------------*/
+.footer_contenedor{
+    margin-top: auto; /*empuja el footer al fondo cuando el contenido es corto*/
+    background-color: rgb(162, 167, 157);
+    padding: 1rem; 
+    width: 100%;
+}
+
+.footer_principal{
+    padding: 1rem;
+    display: flex;
+    flex-direction: row; /*los elementos estaran en fila*/
+    gap: 2rem; /*espacio entre los elementos*/
+    align-items: center; /*centramos los elementos*/
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+/*modificando el logo del pie de pagina*/
+.footer_logo{
+    gap: 10px; /*espacio entre los elementos que van dentro del pie de*/
+    display: flex;
+    flex-direction: column; /*los elementos estaran en columna*/
+}
+
+.footer_redSocial{
+    display: flex;
+    gap: 10px;
+    flex-direction: column; /*los elementos estaran en fila*/
+    align-items: center; /*centramos los elementos*/
+}
+/*estructurando las redes sociales en el pie de pagina*/
+.footer_redes{
+    display: flex;
+    flex-direction: row; /*los elementos estaran en fila*/
+    gap: 10px; /*espacio entre los elementos*/
+}
+/*estilo para los nombres de las redes*/
+a{
+    color: black;
+    text-decoration:none; /*eliminamos el subrayado de los enlaces*/
+}
+a:hover{
+    color: rgb(230, 236, 225);;
+}
+
+hr{
+    border: none; /*eliminamos el borde por defecto*/
+    margin: 2px; /*agregamos un margen vertical para separar la linea del contenido*/
+}
+
+/* Ajustes responsivos desde 1024px */
+@media (max-width: 1024px) {
+    /*------------modificando la cabezera de la pagina------*/
+    /*ajustando los iconos de la cabezera*/
+    .opciones{
+        gap: 1rem;
+    }
+    /*ajustando el titulo de la cabezera*/
+    .tituloOpciones{
+        margin-top: 3rem;
+        font-size: 1.35rem;
+    }
+    /*----------modificacion del cuerpo de la pagina -----------*/
+    .opcionesInventarios{
+        flex-direction: column; 
+        gap: 2rem;
+        margin-top: 1rem;
+        width: 100%;
+        padding: 1rem;
+    }
+    .crear, .mis{
+
+        width: 100%;
+        max-width: 100%;
+        padding: 1rem;
+    }
+    .descripcion{
+        width: 100%;
+        gap: 0.75rem;
+        margin-left: 0;
+        font-size: 1.2rem;
+    }
+    .footer_principal{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    /*---------------ajustando el pie de pagina--------------*/
+    .footer_principal{
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column; /*los elementos estaran en columna*/
+        align-items: center; /*centramos los elementos*/
+    }
+    /*ajusanto el texto principal del pie de pagina*/
+    .footer_logo{
+        display: flex;
+        align-items: center; /*centramos los elementos*/
+    }
+    .footer-derechos{
+        display: flex;
+        flex-direction: column; /*los elementos estaran en columna*/
+        align-items: center; /*centramos los elementos*/
+    }
+
+}
+
+@media (max-width: 600px) {
+    /*------------ajustando la cabecera--------*/
+    header{
+        flex-direction: column; /*los elementos estaran en columna*/
+        align-items: center; /*centramos los elementos*/
+        padding: 1rem; /*espacio entre los elementos*/
+    }
+    /*redimencionando el logo de la caja icono*/
+    .cajaLogo{
+        width: 5.5rem;
+    }
+    /*ajustando el cuerpo de la página*/
+    .tituloOpciones{
+        margin-top: 2rem;
+        font-size: 1rem;
+    }
+    /*---------------ajustando el cuerpo de la pagina------- */
+    .opcionesInventarios{
+        display: flex;
+        flex-direction: column; /*los elementos estaran en columna*/
+        margin-top: 2rem;
+        gap: 1.5rem;
+        width: 80%;
+    }
+    /*---------------ajustando el pie de pagina--------------*/
+    .footer_principal{
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column; /*los elementos estaran en columna*/
+        align-items: center; /*centramos los elementos*/
+    }
+    /*ajusanto el texto principal del pie de pagina*/
+    .footer_logo{
+        display: flex;
+        align-items: center; /*centramos los elementos*/
+    }
+    .footer-derechos{
+        display: flex;
+        flex-direction: column; /*los elementos estaran en columna*/
+        align-items: center; /*centramos los elementos*/
+    }
+
+}

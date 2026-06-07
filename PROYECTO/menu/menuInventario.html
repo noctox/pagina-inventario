@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Menu</title>
+    <link rel="stylesheet" href="menuInventario_syle.css">
+    <!--importacion externa para usar el icono user-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"> <!--importacion para usar el icono user-->
+
+</head>
+<body>
+    <!------------cabecera--------------->
+    <header>
+        <!--logo de la pagina-->
+        <img src="../imagenes/cajaIcono.png" alt="cajaLogo" class="cajaLogo">
+        
+        <!--titulo de la pagina-->
+        <div class="InventarioFacil">
+            <h1>Inventario Facil</h1>
+        </div>
+
+        <!--elementos de la cabecera-->
+        <div class="opciones">
+            <!--creando el logo de usuario-->    
+            <div class="iconoUser">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <!--creando el menu hamburguesa-->
+            <div class="menu-hamburguesa" id="menu-toggle">
+                <span>&#9776;</span>
+            </div>
+        </div>
+
+    </header>
+
+    <!----------elementos del contenido principal--------------->   
+
+    <!--creando el titulo de las opciones-->    
+    <div class="tituloOpciones">
+        <h2 class="titulo">Bienvenido! ¿Qué deseas hacer?</h2>
+    </div>
+
+    <!--creando las opciones de crear inventario y mis inventarios-->
+    <div class="opcionesInventarios">
+
+        <a href="../crear_inventario/crear_inventario.html" class="inventario_click" target="_blank"> <!--enlace para redirigir a la página de crear inventario-->
+            <div class="crear">
+                <div class="crearInventario">
+                    <p id="colorPorDefecto">crear inventario</p>
+                </div>
+
+                <img src="../imagenes/fantasma_guardando_.png" alt="fantasmaLogo1" id="fantasmaCrearInventario">
+                
+            </div>
+            <p class="descripcion">Crea un nuevo espacio para organizar productos</p>
+        </a>
+
+        <a href="../mis_inventarios/mis_inventarios.html" class="inventario_click" target="_blank"> <!--enlace para redirigir a la página de mis inventarios-->
+            <div class="mis">
+                <div class="misInventarios">
+                    <p id="colorPorDefecto">Mis inventarios</p>
+                </div>
+                <img src="../imagenes/fantasma_buscando_.png" alt="fantasmaLogo2" id="fantasmaGurdarInventario">
+            </div>
+            <p class="descripcion">Visualiza y administra tus inventarios existentes</p>
+        </a>
+
+    </div>
+
+    <!-- creando un div para poner un video -->
+     <h2 class="tituloVideo">Conoce como hacer un buen inventario</h2>
+    <div class="video-container">
+        <video width="400" height="300" controls>
+            <source src="../imagenes/video_inventario.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- -------------pie de pagina ------------>
+
+    <footer class="footer_contenedor">
+
+        <div class="footer_principal">
+            
+            <!--creando el logo del pie de pagina-->
+            <div class="footer_logo">
+                <h3>Inventario Facil</h3>
+                <p>Manejando tu inventario con facilidad</p>
+            </div>
+            
+            <!--creando los enlaces de las redes sociales-->
+            <div class="footer_redSocial">
+                <h3>Redes Sociales</h3>
+                <div class="footer_redes">
+                    <a href="#">LinkedIn</a>
+                    <a href="#">GitHub</a>
+                    <a href="#">instagram</a>
+                </div>
+            </div>
+            <div class="footer-derechos">
+                <a href="#">Ayuda</a>
+                    <hr>
+                <a href="#">Términos y condiciones </a>
+                    <hr>
+                <a href="#">Política de privacidad</a>
+                    <hr>
+                <p>&copy; Todos los derechos reservados</p>
+            </div>
+
+        </div>  
+    </footer>
+    
+</body>
+
+</html>

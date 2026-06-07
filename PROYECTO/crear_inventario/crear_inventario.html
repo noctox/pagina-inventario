@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Inventario</title>
+    <!--importacion del css para la pagina de crear inventario-->
+    <link rel="stylesheet" href="crear_inventario_style.css">
+
+    <!--importacion externa para usar el icono user-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"> 
+</head>
+<body>
+    <!------------cabecera--------------->
+    <header>
+        <!--logo de la pagina-->
+        <img src="../imagenes/cajaIcono.png" alt="cajaLogo" class="cajaLogo">
+        
+        <!--titulo de la pagina-->
+        <div class="InventarioFacil">
+            <h1>Inventario Facil</h1>
+        </div>
+
+        <!--elementos de la cabecera-->
+        <div class="opciones">
+            <!--creando el logo de usuario-->    
+            <div class="iconoUser">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <!--creando el menu hamburguesa-->
+            <div class="menu-hamburguesa" id="menu-toggle">
+                <span>&#9776;</span>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="paneles">
+            <!-- -------------creacion del formulario ------------>
+
+            <div class="panel_izquierdo"> <!--creando el panel izquierdo para el formulario-->
+                <!-------------creamos el entorno para el formulario----------->
+                <form id="formulario" class="form_inventario"> 
+                    <fieldset class="field_form"> <!--agrupamos los elementos del formulario-->
+                        <legend class="legend_titulo" >Crear Inventario</legend>
+                        <Label for="nombre_iventario">Nombre del inventario </Label>
+                        <input type="text" id="nombre_iventario" placeholder="Ej: inventario de producto" required> <!--entrada requerida-->
+                        <label for="descripcion"> Descripcion (opcional)</label>
+                        <input type="text" id="descripcion" placeholder="Describe tu inventario...">
+
+                        <!-- categoria y tipo de inventario -->
+                        <label for="categoria">categoria</label>
+                        <select name="categoria" id="categoria" onchange="mostrarInput(this)"> <!--creamos un menu desplegable para la categoria-->
+                            <option value=""> Seleccionar categoria</option> <!--opcion por defecto para seleccionar categoria-->
+                            <option value="electronica">Tienda</option>
+                            <option value="ropa">Almacen</option>
+                            <option value="alimentos">Hogar</option>
+                            <option value="agregar_categoria">Agregar categoía...</option>
+                        </select>
+
+                        <!-- CAMPO que aparecera solo si se elige la opcion de agregar categoria-->
+                        <input type="text" id="categoriaPersonalizada" name="categoriaPersonalizada"
+                            placeholder="Escribe tu categoria" style="display:none;">
+
+                        <!--creamos los iconos para el  inventario-->
+                        <label> Icono </label>
+                        <div class="iconos_categoria">
+                            <label>
+                                <input type="radio" name="icono" value="carro" checked>
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </label>
+                            <label>
+                                <input type="radio" name="icono" value="casa">
+                                <i class="fa-solid fa-house"></i>
+                            </label>
+                            <label>
+                                <input type="radio" name="icono" value="caja">
+                                <i class="fa-solid fa-box"></i>
+                            </label>
+                            <label>
+                                <input type="radio" name="icono" value="maletin">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </label>
+                            <label>
+                                <input type="radio" name="icono" value="etiqueta">
+                                <i class="fa-solid fa-tag"></i>
+                            </label>
+                            
+                        </div>
+
+                        <label> color del inventario </label>
+                        <!--creamos las opciones de colores para el inventario-->
+                        <div class="colores_categoria_opciones">
+                            <label> 
+                                <input type="radio" name="color" value="gris" checked> <!-- recibe la opcion para el color del inventario , el primero sera el por defecto-->
+                                <span class="color_gris"></span> <!--creamos un span para mostrar el color gris-->
+                            </label>
+                            <label>
+                                <input type="radio" name="color" value="azul">
+                                <span class="color_azul"></span>
+                            </label>
+                            <label>
+                                <input type="radio" name="color" value="morado">
+                                <span class="color_morado"></span>
+                            </label>
+                            <label>
+                                <input type="radio" name="color" value="rosado">
+                                <span class="color_rosado"></span>
+                            </label>
+                            <label>
+                                <input type="radio" name="color" value="naranja">
+                                <span class="color_naranja"></span>
+                            </label>
+                            <label>
+                                <input type="radio" name="color" value="verde">
+                                <span class="color_verde"></span>
+                            </label>
+                            <label>
+                                <input type="radio" name="color" value="gris_oscuro">
+                                <span class="color_gris_oscuro"></span>
+                            </label>
+                        </div>
+
+                        <div class="fieldset_botones">
+                            <!--creamos los botones de crear inventario y cancelar-->
+                            <button type="button" id="cancelar">Cancelar</button>
+                            <button type="button" id="crear_inventario">Crear Inventario</button>
+                        </div>
+
+                    </fieldset>
+                    
+
+                </form>
+
+            </div>    
+
+        <!-------------creamos el panel derecho para mostrar la vista previa del inventario------------>
+
+        <div id="vistaPrevia" class="panel_derecho">
+
+            <div class="info">
+                <h3>Vista previa</h3>
+                <p>Asi se vera tu inventario</p>
+            </div>
+            
+            <div class="icono_previo" id="icono_previo">
+                <!--ico del inventario-->
+                <i class="fa-solid fa-box"></i>
+            </div>
+            
+            <div class="nombre_inventario"> <p>Nombre del inventario: </p> </div>
+            <p id="texto_previo">Nuevo Inventario</p>
+
+            <div class="nombre_categoria"> Categoria </div>
+            <p id="texto_previo">nueva categoria</p>
+
+            <div class="fecha_creacion">
+                <h4>Fecha de creación</h4>
+            </div>
+            <p id="texto_previo">dia / mes / año</p>
+
+            <button type="button" id="regresar_menu"> Regresar al menu</button>
+
+        </div>
+
+    </div>
+
+    
+    <script src="crear_inventario_script.js"></script>
+</body>
+</html>

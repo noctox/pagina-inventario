@@ -1,0 +1,376 @@
+/*poniendo estilos generales a la pagina*/
+*{
+    font-family: Arial, Helvetica, sans-serif; /*aplicando la fuente a toda la pagina*/
+    margin: 0; /*eliminando el margen por defecto de los elementos*/
+    padding: 0; /*eliminando el padding por defecto de los elementos*/
+    box-sizing: border-box; /*haciendo que el padding y el borde se incluyan*/
+}
+
+/*----------dandole estilo al cuerpo de manera general------------*/
+body{
+    background-image: url('../imagenes/fondo.png'); 
+    background-size: cover; /*ajustamos la imagen para que cubra toda la pantalla*/
+    background-repeat: no-repeat; /*evitamos que la imagen se repita*/
+    display: flex; /* haciendo que el cuerpo sea un contenedor flexible para */
+    flex-direction: column; /* organizando los elementos en columna */
+    align-items: stretch; /* los elementos se estiran para ocupar el ancho disponible */
+    min-height: 100vh; /*hacemos que el cuerpo tenga al menos la altura de la pantalla*/
+}
+
+/*-----------MODIFICACION EN EL HEADER---------------------*/
+/*modificacion para los elemenetos del header*/
+header{
+    gap: 1em; 
+    background-color: rgb(162, 167, 157);
+    width: 100%;
+    box-sizing: border-box; 
+    /*activando el modo flex*/
+    display: flex;
+    align-items: center; 
+}
+/*redimensionar el logo de la caja*/
+.cajaLogo{
+    width: 8rem;
+    max-width: 100px; /* límite en pantallas grandes */
+    height: auto;
+}
+
+/*modificacion para los iconos del header*/
+.opciones{
+    display: flex;
+    gap: 1.5em; /*espacio entre los iconos*/
+    flex-direction: row; /*organizando los iconos en fila*/
+    margin-left: auto; /*empuja los iconos hacia la derecha*/
+    padding: 1em; /*agregando un poco de espacio alrededor de los iconos*/
+
+}
+
+
+/*-----------------------modificando el cuerpo----------------------------- */
+
+/*-----------------------Panel izquierdo-----------------------------*/
+.paneles{
+    display: flex; /*haciendo que los paneles sean flexibles para organizarse en fila*/
+    gap: 12em; /*espacio entre los paneles*/
+    padding: 3em; /*agregando espacio alrededor de los paneles*/
+}
+/*estilos para el panel izquierdo*/
+.panel_izquierdo{
+    background-color: rgb(162, 167, 157);
+    padding: 3em;
+    border-radius: 20px;
+    width: 90%; /*el panel izquierdo ocupa todo el ancho disponible*/
+}
+/*dandole estilo al formulario*/
+.field_form{
+    display: flex;
+    flex-direction: column;
+    gap: 1em; /*espacion entre los elementos del formulario*/
+    border: none; /*eliminalos la linea por defecto del formulario*/
+    padding: 1em;
+}
+/*dandole estilo al titulo del formulario*/
+.legend_titulo{
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+}
+
+/*negrita a las letras del fomrulario */
+fieldset Label{
+    font-weight: bold;
+}
+/*dandole estilo a las entradas del formulario*/
+input{
+    padding: 1em;
+    border-radius: 10px;
+    border:none;
+}
+/*estilo para el menu desplegable*/
+select{
+    width: 50%;
+    padding: 1em;
+    border-radius: 10px;
+    border:none;
+}
+option{
+    border-radius: 10px;
+}
+
+/*modificacion de espacios y margenes para los iconos*/
+.iconos_categoria{
+    display: flex;
+    gap: 2em;
+}
+.iconos_categoria input {
+  display: none; /* ocultamos el radio */ 
+}
+
+/*estilo al contorno de los iconos*/
+.iconos_categoria i{
+    background-color: rgb(127, 124, 120);
+    padding: 0.5em;
+    border-radius: 10px;
+    transition: 0.2s ease; /*transicion suave para los efectos de hover*/
+    cursor: pointer;
+    border: 2px solid transparent; /*coloca borde sin color para evitar que se mueva el icono al seleccionar y cambiar su borde*/
+}
+
+.iconos_categoria input:checked + i { /*recibe la caja marcada  y aplica estilo a dicho elemento*/
+  border: 2px solid black;
+}
+.iconos_categoria i:hover{
+    transform: scale(1.4); /*agrandamos el icono al pasar el mouse sobre él*/
+}
+
+
+
+/*modificamos el entorno de las opciones de color*/
+.colores_categoria_opciones{
+    display: flex;
+    gap: 1em;
+}
+/*modificamos el tamaño de las opciones de color*/
+.colores_categoria_opciones input{
+    width: 2em;
+    height: 2em;
+    transition: 0.3s ease; /*transicion suave para los efectos de hover*/
+    cursor: pointer; /*cambia el cursor al pasar sobre las opciones de color*/
+    display: none; /*quitamos los marcadores por defecto*/
+}
+/*-----dando los colores-------*/
+.color_gris { 
+    background-color: #A2A79D; 
+    border: #646262 solid;
+}
+.color_azul { 
+    background-color: #007bff; 
+    border: #2c5c8f solid;
+}
+.color_morado { 
+    background-color: #6f42c1;
+    border: #584084 solid;
+}
+.color_rosado {
+     background-color: #e83e8c; 
+     border: #a33267 solid;
+}
+.color_naranja { 
+    background-color: #fd7e14;
+    border: #a46633 solid; 
+}
+.color_verde { 
+    background-color: #20c997;
+    border: #258f6f solid;
+}
+.color_gris_oscuro { 
+    background-color: #343a40;
+    border: #1f2021 solid;
+}
+
+/*--mostando los colores --*/
+.colores_categoria_opciones span{
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s ease; /*transicion suave para los efectos de hover*/
+}
+
+/*efecto de hover*/
+.colores_categoria_opciones span:hover{
+    
+    transform: scale(1.2); /*agrandamos la opcion de color al pasar el mouse sobre ella*/
+}
+/* colocar un borde cuando se selecciona un color*/
+.colores_categoria_opciones input:checked + span {
+  border: 2px solid black;
+}
+
+/*dandole estilo a los botones*/
+.fieldset_botones{
+    display: flex;
+    flex-direction: row;
+    gap: 5em;
+}
+#crear_inventario , #cancelar{
+    background-color: #1f2021;
+    color: white;
+    padding: 1em;
+    border-radius: 15px;
+    border: none;
+    width: 60%;
+    cursor: pointer;
+    transition: 0.3s ease; /*transicion suave para los efectos de hover*/
+}
+
+#crear_inventario:hover , #cancelar:hover{
+    color: black;
+    font-weight: bold;
+    background-color: #969393;
+    transform: translateY(-6px); /*efecto de elevacion al pasar el mouse*/
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /*agregando una sombra al pasar el mouse*/
+}
+
+/*--------------------------Panel derecho-----------------------------*/
+.panel_derecho{
+    background-color: rgb(162, 167, 157);
+    padding: 1em;
+    border-radius: 20px;
+    width: 60%; /*el panel derecho ocupa todo el ancho disponible*/
+
+    display: flex; /*haciendo que el panel derecho sea flexible para organizar su contenido*/
+    flex-direction: column; /*organizando el contenido en columna*/
+    gap: 1em; /*espacio entre los elementos */
+}
+/*dandole estilo al titulo y a la descripcion del titulo*/
+.info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+/*ajustando el icono al centro*/
+.icono_previo{
+    display: flex;
+    justify-content: center;
+    padding: 1em;
+
+}
+/*dandole un tamaño al icono*/
+.icono_previo i{
+    font-size: 13em;
+}
+/*alineando el contenido*/
+.nombre_inventario , .nombre_categoria , .fecha_creacion{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+
+/*modificando los parrafos*/
+#texto_previo{
+    display: flex;
+    justify-content: center;
+    font-size: 1.2em;
+}
+
+/*modificando el estilo del boton */
+#regresar_menu{
+    display: flex;
+    justify-content: center;
+    margin: auto;
+    padding: 1em;
+    border-radius: 10px;
+    border: none;
+    background-color: #1f2021;
+    color: white;
+    width: 30%;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+/*efecto para el boton de regresar al menu  con hover*/
+#regresar_menu:hover{
+    color: black;
+    font-weight: bold;
+    background-color: #969393;
+    transform: translateY(-6px); /*efecto de elevacion al pasar el mouse*/
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /*agregando una sombra al pasar el mouse*/
+
+}
+
+
+/*PONIENDO media queries para que se adapte a diferentes tamaños de pantalla*/
+@media (max-width: 1024px){
+    .paneles{
+        flex-direction: column; /*organizando los paneles en columna*/
+        gap: 2em; /*reduciendo el espacio entre los paneles*/
+    }
+    .panel_izquierdo , .panel_derecho{
+        width: 100%; /*haciendo que ambos paneles ocupen el 100% del ancho disponible*/
+    }
+}
+
+/*media queries para dispositivos móviles*/
+@media (max-width: 600px){
+    /*--------------ajustando la cabecera-----------------------*/
+    header{
+        flex-direction: column; /*organizando los elementos del header en columna*/
+        align-items: center; /*centrando los elementos del header*/
+
+        padding: 1em; /*agregando más espacio alrededor de los elementos del header*/
+    }
+    .cajaLogo{
+        width: 5.5rem; /*reduciendo el tamaño del logo para pantallas pequeñas*/
+    }
+
+    /*--------------ajustando el cuerpo-----------------------*/
+    /*ajustando el diseño de los paneles izquierdo y derecho*/
+    .paneles{
+        flex-direction: column; /*organizando los paneles en columna*/
+        gap: 2em; /*reduciendo el espacio entre los paneles*/
+        padding: 1em; /*reduciendo el espacio alrededor de los paneles*/
+    }
+    /*que los paneles ocupen el 100% del ancho disponible*/
+    .panel_izquierdo , .panel_derecho{
+        width: 100%; /*haciendo que ambos paneles ocupen el 100% del ancho disponible*/
+    }
+
+    /*-------------modificando el panel de la izquieda--------------------*/
+
+    /*reduciendo el espacio alrededor de los elementos del formulario*/
+    .field_form{
+        padding: 0.5em; 
+    }
+    /*reduciendo el espacio entre los iconos*/
+     .iconos_categoria{
+        gap: 1em; 
+    }
+    /*reduciendo el padding de los iconos*/
+     .iconos_categoria i{
+        padding: 0.3em; 
+    }
+     /*reduciendo el espacio entre las opciones de color*/
+     .colores_categoria_opciones{
+        gap: 0.5em;
+    }
+    /*reduciendo el tamaño de las opciones de color*/
+     .colores_categoria_opciones input{
+        width: 1.5em; 
+        height: 1.5em;
+    }
+    /*reduciendo el tamaño de las opciones de color*/
+     .colores_categoria_opciones span{
+        width: 25px; 
+        height: 25px;
+    }
+    #categoria{
+        width: 100%; /*haciendo que el menu desplegable ocupe el 100% del ancho disponible*/
+    }
+
+    /*modificando los botones*/
+    .fieldset_botones{
+        flex-direction: row; /*organizando los botones en fila*/
+        gap: 1em; /*reduciendo el espacio entre los botones*/
+    }
+
+    /*--------------modificando el panel de la derecha-----------------*/
+    .panel_derecho{
+        padding: 2em; /*reduciendo el espacio alrededor de los elementos del panel derecho*/
+    }
+    .icono_previo i{
+        font-size: 8em;
+    }
+    #regresar_menu{
+        width: 50%; /*haciendo que el boton ocupe el 50% del ancho disponible*/
+    }
+
+
+
+}
